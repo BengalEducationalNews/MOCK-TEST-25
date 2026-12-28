@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Science Mock Test - 25 | Bengal Educational News</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Serif Bengali', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+            color: #333;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+        header {
+            text-align: center;
+            border-bottom: 3px solid #0056b3;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+        header h1 {
+            color: #0056b3;
+            margin: 0;
+            font-size: 24px;
+        }
+        header p {
+            color: #555;
+            font-weight: bold;
+            margin: 5px 0 0 0;
+        }
+        .exam-date {
+            background: #e2e8f0;
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 13px;
+            color: #333;
+            margin-top: 8px;
+            font-weight: bold;
+        }
+        .contact-highlight {
+            display: inline-block;
+            background: #fff3cd;
+            border: 1px solid #ffeeba;
+            color: #856404;
+            padding: 8px 15px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        .contact-highlight span {
+            color: #d9534f;
+        }
+        .status-bar {
+            display: none;
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeeba;
+            padding: 10px 14px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .nav-btn {
+            padding: 10px 25px;
+            background-color: #eef2f7;
+            border: 1px solid #ccc;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 6px;
+        }
+        .nav-btn.active {
+            background-color: #0056b3;
+            color: white;
+            border-color: #0056b3;
+        }
+        .portal-section {
+            display: none;
+        }
+        .portal-section.active {
+            display: block;
+        }
+        .reg-card {
+            background: #fdfefe;
+            padding: 25px;
+            border: 1px solid #dcdcdc;
+            border-radius: 8px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #444;
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 15px;
+            box-sizing: border-box;
+            font-family: inherit;
+        }
+        .start-btn {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 5px;
+            width: 100%;
+        }
+        .start-btn:hover {
+            background-color: #218838;
+        }
+        #quizBox {
+            display: none;
+        }
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            background: #e9ecef;
+            padding: 10px 15px;
+            border-radius: 5px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        .timer {
+            color: #dc3545;
+        }
+        .question-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #222;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        .options-list {
+            list-style: none;
+            padding: 0;
+        }
+        .options-list li {
+            background: #f8f9fa;
+            border: 1px solid #ddd;
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .options-list li:hover {
+            background: #e2e6ea;
+            border-color: #0056b3;
+        }
+        .options-list li.selected {
+            background: #d1ecf1;
+            border-color: #0056b3;
+            font-weight: bold;
+        }
+        .next-btn {
+            background-color: #0056b3;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 5px;
+            float: right;
+            margin-top: 15px;
+        }
+        .msg-box {
+            display: none;
+            background: #d4edda;
+            color: #155724;
+            padding: 25px;
+            border: 1px solid #c3e6cb;
+            border-radius: 8px;
+            line-height: 1.6;
+            font-size: 16px;
+            text-align: center;
+        }
+        .result-btn {
+            background-color: #ffc107;
+            color: #000;
+            border: none;
+            padding: 12px 30px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 6px;
+            margin-top: 15px;
+        }
+        .pdf-print-btn {
+            background-color: #0056b3;
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+        #resultContainer {
+            display: none;
+            margin-top: 25px;
+            background: #fff;
+            padding: 25px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+        .ans-card {
+            background: #f8f9fa;
+            border-left: 5px solid #0056b3;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 4px;
+            text-align: left;
+            page-break-inside: avoid;
+        }
+        .ans-card.correct {
+            border-left-color: #28a745;
+        }
+        .ans-card.wrong {
+            border-left-color: #dc3545;
+        }
+        .promo-box {
+            background: #fff3cd;
+            border: 1px solid #ffeeba;
+            color: #856404;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: left;
+            line-height: 1.6;
+        }
+        .promo-box a {
+            display: inline-block;
+            background: #28a745;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        .open-notice {
+            background: #e8f5e9;
+            border-left: 4px solid #28a745;
+            padding: 10px 15px;
+            margin-bottom: 15px;
+            font-size: 14px;
+            color: #1b5e20;
+            border-radius: 4px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-size: 13px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: center;
+        }
+        th {
+            background-color: #0056b3;
+            color: white;
+        }
+        @media print {
+            body {
+                background: #fff;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+                padding: 10px;
+                max-width: 100%;
+            }
+            .nav-tabs, .status-bar, .promo-box, #regBox, #quizBox, #successMsg, .pdf-print-btn, #adminPortal {
+                display: none !important;
+            }
+            #resultContainer {
+                display: block !important;
+                border: none;
+                padding: 0;
+                margin: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>BENGAL EDUCATIONAL NEWS</h1>
+        <p>Librarian howar shopne, sothik prostutir songe.</p>
+        <div class="exam-date">📅 Exam Date: 28/12/2026</div><br>
+        <div class="contact-highlight">
+            📱 WhatsApp: <span>9932948196</span> &nbsp;|&nbsp; 📧 Email: <span>bengaleducationalnews@gmail.com</span>
+        </div>
+    </header>
+
+    <div id="statusBar" class="status-bar"></div>
+
+    <div class="nav-tabs">
+        <button type="button" id="studentTabBtn" class="nav-btn active" onclick="window.BEN_MOCK.switchPortal('student')">Student Mock Test - 25</button>
+        <button type="button" id="adminTabBtn" class="nav-btn" onclick="window.BEN_MOCK.switchPortal('admin')">Admin Panel (Password Protected)</button>
+    </div>
+
+    <div id="studentPortal" class="portal-section active">
+        <div class="promo-box">
+            <strong>🚀 Want to Continue Your Mock Tests?</strong><br><br>
+            Stay connected with our Exclusive Paid Group.<br><br>
+            By joining the Paid Group, you will get—<br>
+            ✅ Syllabus-based MCQs<br>
+            ✅ Study Notes & Detailed Notes<br>
+            ✅ Important Questions & Answers<br>
+            ✅ Regular Mock Tests<br><br>
+            📱 Contact: 9932948196<br><br>
+            👉 To join the Paid Group, click on the WhatsApp link below and send us a message:<br>
+            <a href="https://wa.me/919932948196" target="_blank">💬 Join Paid Group via WhatsApp</a>
+        </div>
+
+        <div id="regBox" class="reg-card">
+            <h3 style="color: #0056b3; margin-top: 0;">Student Registration (Mock Test - 25)</h3>
+            <div class="open-notice">
+                ✅ <strong>Open Entry:</strong> Mock Test - 25 সবার জন্য উন্মুক্ত। প্রতিটি প্রশ্নের সময় <strong>25 সেকেন্ড</strong>। নাম, মোবাইল নম্বর ও জেলা লিখে সরাসরি পরীক্ষা শুরু করুন। উত্তরপত্র ও বাংলা PDF ডাউনলোড করতে শেষে User ID ও Password লাগবে।
+            </div>
+            <div class="form-group">
+                <label for="regName">Student Name</label>
+                <input type="text" id="regName" placeholder="Enter your full name">
+            </div>
+            <div class="form-group">
+                <label for="regMobile">Mobile Number</label>
+                <input type="text" id="regMobile" placeholder="Enter your 10-digit mobile number" maxlength="15">
+            </div>
+            <div class="form-group">
+                <label for="regDistrict">District Name</label>
+                <input type="text" id="regDistrict" placeholder="Enter your district name">
+            </div>
+            <div class="form-group">
+                <label for="regTestNo">Which Mock Test are you attempting?</label>
+                <select id="regTestNo">
+                    <option value="Mock Test - 25" selected>Mock Test - 25</option>
+                </select>
+            </div>
+            <button type="button" id="startExamBtn" class="start-btn" onclick="window.BEN_MOCK.startQuiz()">Start Mock Test - 25</button>
+        </div>
+
+        <div id="quizBox">
+            <div class="quiz-header">
+                <span id="qIndicator">Question: 1 / 20</span>
+                <span class="timer">Time Left: <span id="timeLeft">25</span>s</span>
+            </div>
+            <div class="question-title" id="questionText">Loading question...</div>
+            <ul class="options-list" id="optionsList"></ul>
+            <button type="button" class="next-btn" id="nextBtn" onclick="window.BEN_MOCK.nextQuestion()">Next Question</button>
+        </div>
+
+        <div id="successMsg" class="msg-box">
+            <strong>Thank you! Your Mock Test - 25 has been successfully completed.</strong><br><br>
+            উত্তরপত্র (Answer Sheet) ও আপনার পরীক্ষার সম্পূর্ণ <strong>বাংলা PDF</strong> ডাউনলোড করতে নিচে আপনার <strong>User ID (Email)</strong> এবং <strong>Password</strong> দিন।<br><br>
+            <div style="max-width: 360px; margin: auto; text-align: left;">
+                <div class="form-group">
+                    <label for="pdfVerifyEmail">User ID (Registered Email ID)</label>
+                    <input type="email" id="pdfVerifyEmail" placeholder="Enter your registered email">
+                </div>
+                <div class="form-group">
+                    <label for="pdfVerifyPassword">Password</label>
+                    <input type="password" id="pdfVerifyPassword" placeholder="Enter your password">
+                </div>
+            </div>
+            <button type="button" id="downloadPdfBtn" class="result-btn" onclick="window.BEN_MOCK.verifyAndShowPdf()">📥 Verify & Download Bengali PDF</button>
+        </div>
+
+        <div id="resultContainer"></div>
+    </div>
+
+    <div id="adminPortal" class="portal-section">
+        <h3 style="color: #0056b3; margin-bottom: 15px;">Admin Dashboard (Mock Test - 25 Submissions)</h3>
+        <div style="overflow-x: auto;">
+            <table id="adminTable">
+                <thead>
+                    <tr>
+                        <th>SL No.</th>
+                        <th>Student Name</th>
+                        <th>Mobile Number</th>
+                        <th>District</th>
+                        <th>Test No</th>
+                        <th>Correct</th>
+                        <th>Wrong</th>
+                        <th>Total Marks (Out of 20)</th>
+                        <th>Status</th>
+                        <th>Exam Date</th>
+                    </tr>
+                </thead>
+                <tbody id="adminTableBody"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+window.BEN_MOCK = (function() {
+    var authorizedStudents = [
+        { email: "rupammonal536@gmail.com", pass: "0592@" },
+        { email: "mrityunjoydhara@gmail.com", pass: "6294@" },
+        { email: "sudipmukherjee890@gmail.com", pass: "2017_" },
+        { email: "rupambakshi1986@gmail.com", pass: "1122+" },
+        { email: "mondaltagari582@gmail.com", pass: "8918@" },
+        { email: "debasisdas409@gmail.com", pass: "1996@" },
+        { email: "raghabkumarjld@gmail.com", pass: "2580@" },
+        { email: "mithunda@gmail.com", pass: "1986@" },
+        { email: "sultanacybercafe18@gmail.com", pass: "9775@" },
+        { email: "mahatomantu690@gmail.com", pass: "9547@" },
+        { email: "aqsabegam97@gmail.com", pass: "9775@" },
+        { email: "bdas73967@gmail.com", pass: "1984@" },
+        { email: "sarenpadmalochan1@gmail.com", pass: "7847@" },
+        { email: "saswatikundu14@gmail.com", pass: "1302@" },
+        { email: "royjhilikslg@gmail.com", pass: "1987&" },
+        { email: "prasantagjorai22@gmail.com", pass: "9064@" },
+        { email: "prasantaghorai22@gmail.com", pass: "9064@" },
+        { email: "dass39113@gmail.com", pass: "1994@" },
+        { email: "gazia2588@gmail.com", pass: "1998@" },
+        { email: "syedanargishkhatun@gmail.com", pass: "1993@" },
+        { email: "ankanmaity6@gmail.com", pass: "9635@" },
+        { email: "sayanibhattacharya261010@gmail.com", pass: "5872@" },
+        { email: "bidhanpramanik88@gmail.com", pass: "0991@" },
+        { email: "tinkudas.sp@gmail.com", pass: "1990@" },
+        { email: "rajibulrahaman4219@gmail.com", pass: "8509@" },
+        { email: "sudipmukherjee890@gmail.com", pass: "2017@" },
+        { email: "apurbamahato1863@gmail.com", pass: "3010@" },
+        { email: "mdbapimandal1997@gmail.com", pass: "1234@" },
+        { email: "rupammondal536@gmail.com", pass: "0592@" },
+        { email: "molaychatterjee3@gmail.com", pass: "2222@" },
+        { email: "sunnykantideb91@gmail.com", pass: "1987%" },
+        { email: "chandanmandalcvf@gmail.com", pass: "7421@" },
+        { email: "sampabiswas2b@gmail.com", pass: "1234@" },
+        { email: "rajkumardasppn@gmail.com", pass: "1984@" },
+        { email: "champakunti@gmail.com", pass: "1986@" },
+        { email: "uttamgiriegra@gmail.com", pass: "1234@" },
+        { email: "smritibiswasdas060@gmail.com", pass: "9851@" },
+        { email: "saharakhatun16@gmail.com", pass: "1995@" },
+        { email: "jatanch582@gmail.com", pass: "1212@" },
+        { email: "onlysumita12@gmail.com", pass: "1999@" },
+        { email: "pujakundu447@gmail.com", pass: "9083@" },
+        { email: "sanchitade111@gmail.com", pass: "2018@" },
+        { email: "samratbiswas027@gmail.com", pass: "2140#" },
+        { email: "gopi.sushanta@gmail.com", pass: "4674@" },
+        { email: "ayanbjee4@gmail.com", pass: "1997#" },
+        { email: "payelpal.sahapur@gmail.com", pass: "2002@" },
+        { email: "speak2manaly@gmail.com", pass: "1989@" },
+        { email: "dibyendu.bankura1993@gmail.com", pass: "9679@" },
+        { email: "rajmsd5206@gmail.com", pass: "5656@" },
+        { email: "mahatotapan04@gmail.com", pass: "2279#" },
+        { email: "riyadas11071994@gmail.com", pass: "1995@" },
+        { email: "jeetov2@gmail.com", pass: "1989@" },
+        { email: "saddamhossin.mld@gmail.com", pass: "1408@" },
+        { email: "ananya993232@gmail.com", pass: "2185#" },
+        { email: "kalamdastudu@gmail.com", pass: "5996@" },
+        { email: "ghoshsurajit96@rediffmail.com", pass: "1996@" },
+        { email: "biswajitmanna795@gmail.com", pass: "1995@" },
+        { email: "achintyakumarmaghidih@gmail.com", pass: "7232@" },
+        { email: "bubundas.ugb@gmail.com", pass: "2401@" },
+        { email: "samirsinghawb@gmail.com", pass: "1990@" },
+        { email: "sudipsaha.dhs7654@gmail.com", pass: "2509#" },
+        { email: "mousumisingha369@gmail.com", pass: "7003@" },
+        { email: "debasisdasmlis@gmail.com", pass: "1986@" },
+        { email: "test@gmail.com", pass: "8731@" }
+    ];
+
+    var questions = [
+        {
+            q: "1. Who introduced the term 'Literary Warrant'?\n'Literary Warrant' কথাটি কে প্রবর্তন করেন?",
+            options: ["(A) S. R. Ranganathan", "(B) Wyndham Hulme", "(C) Charles Ammi Cutter", "(D) Melvil Dewey"],
+            answer: 1
+        },
+        {
+            q: "2. Literary Warrant is related to which subject?\nLiterary Warrant কোন বিষয়ের সঙ্গে সম্পর্কিত?",
+            options: ["(A) Library Management", "(B) Library Cataloguing", "(C) Library Classification", "(D) Reference Service"],
+            answer: 2
+        },
+        {
+            q: "3. In which year was Literary Warrant introduced?\nLiterary Warrant কোন সালে প্রবর্তিত হয়?",
+            options: ["(A) 1901", "(B) 1911", "(C) 1925", "(D) 1933"],
+            answer: 1
+        },
+        {
+            q: "4. The term 'Literary Warrant' belongs to which language?\n'Literary Warrant' শব্দটি কোন ভাষা থেকে এসেছে?",
+            options: ["(A) French", "(B) German", "(C) Latin", "(D) English"],
+            answer: 3
+        },
+        {
+            q: "5. Who introduced the Normative Principles of Library Science?\nNormative Principles কার দ্বারা প্রবর্তিত হয়?",
+            options: ["(A) Melvil Dewey", "(B) S. R. Ranganathan", "(C) Charles Ammi Cutter", "(D) Wyndham Hulme"],
+            answer: 1
+        },
+        {
+            q: "6. How many Fundamental Categories (PMEST) are there?\nপঞ্চমৌলের সংখ্যা কত?",
+            options: ["(A) Three", "(B) Four", "(C) Five", "(D) Six"],
+            answer: 2
+        },
+        {
+            q: "7. Who first introduced the Facet Indicator Symbols?\nFacet Indicator Symbol প্রথম কে প্রবর্তন করেন?",
+            options: ["(A) Melvil Dewey", "(B) S. R. Ranganathan", "(C) Charles Ammi Cutter", "(D) W. C. Berwick Sayers"],
+            answer: 1
+        },
+        {
+            q: "8. Which Facet is represented by the symbol ':' in Colon Classification?\nColon Classification-এ \":\" প্রতীকটি কোন Facet নির্দেশ করে?",
+            options: ["(A) Personality (P)", "(B) Matter (M)", "(C) Energy (E)", "(D) Space (S)"],
+            answer: 3
+        },
+        {
+            q: "9. Who invented the Cutter Number?\nCutter Number কার উদ্ভাবিত?",
+            options: ["(A) Melvil Dewey", "(B) S. R. Ranganathan", "(C) Charles Ammi Cutter", "(D) W. C. Berwick Sayers"],
+            answer: 2
+        },
+        {
+            q: "10. Who developed the Colon Classification (CC)?\nColon Classification (CC) কে প্রণয়ন করেন?",
+            options: ["(A) Charles Ammi Cutter", "(B) S. R. Ranganathan", "(C) Melvil Dewey", "(D) Wyndham Hulme"],
+            answer: 1
+        },
+        {
+            q: "11. What is the full form of AAC?\nAAC-এর পূর্ণরূপ কী?",
+            options: ["(A) Anglo-American Catalogue Code", "(B) American Author Catalogue", "(C) Anglo-Asian Classification", "(D) American Association of Cataloguers"],
+            answer: 0
+        },
+        {
+            q: "12. In which year was the British Museum Code published?\nBritish Museum Code কবে প্রকাশিত হয়?",
+            options: ["(A) 1839", "(B) 1841", "(C) 1852", "(D) 1876"],
+            answer: 1
+        },
+        {
+            q: "13. Who prepared Jewett's Code?\nJewett's Code কে প্রণয়ন করেন?",
+            options: ["(A) Charles Ammi Cutter", "(B) Melvil Dewey", "(C) Charles Coffin Jewett", "(D) S. R. Ranganathan"],
+            answer: 2
+        },
+        {
+            q: "14. In which year was Jewett's Code published?\nJewett's Code কবে প্রকাশিত হয়?",
+            options: ["(A) 1841", "(B) 1850", "(C) 1852", "(D) 1876"],
+            answer: 2
+        },
+        {
+            q: "15. Who is the author of Cutter's Rules?\nCutter's Rules-এর প্রণেতা কে?",
+            options: ["(A) Charles Coffin Jewett", "(B) Charles Ammi Cutter", "(C) Melvil Dewey", "(D) S. R. Ranganathan"],
+            answer: 1
+        },
+        {
+            q: "16. In which year were Cutter's Rules first published?\nCutter's Rules প্রথম প্রকাশিত হয় কবে?",
+            options: ["(A) 1841", "(B) 1852", "(C) 1876", "(D) 1904"],
+            answer: 2
+        },
+        {
+            q: "17. In which year was RDA (Resource Description and Access) released?\nRDA কবে প্রকাশিত হয়?",
+            options: ["(A) 2005", "(B) 2009", "(C) 2010", "(D) 2013"],
+            answer: 2
+        },
+        {
+            q: "18. What is the standard size of a Catalogue Card?\nCatalogue Card-এর সাধারণ মাপ কত?",
+            options: ["(A) 5 × 8 cm", "(B) 7.5 × 12.5 cm", "(C) 10 × 15 cm", "(D) 12 × 18 cm"],
+            answer: 1
+        },
+        {
+            q: "19. How far below the top edge of a Catalogue Card is the red horizontal line drawn?\nকার্ডের শীর্ষ থেকে কত দূরে সরু লাল রেখা টানা থাকে?",
+            options: ["(A) ½ inch", "(B) 1 inch", "(C) 1½ inch", "(D) 2 inches"],
+            answer: 1
+        },
+        {
+            q: "20. Where is the First Writing Margin located on a Catalogue Card?\nCatalogue Card-এর First Writing Margin কোথায় থাকে?",
+            options: ["(A) About ½ inch from the right edge", "(B) About 1 inch from the left edge", "(C) About 2 inches from the left edge", "(D) At the centre of the card"],
+            answer: 1
+        }
+    ];
+
+    var memorySubmissions = [];
+    var currentStudent = null;
+    var currentQIndex = 0;
+    var score = 0;
+    var wrongAnswers = 0;
+    var selectedOption = null;
+    var studentAnswers = [];
+    var timer = null;
+    var timeLeft = 25;
+
+    function showStatus(msg) {
+        var bar = document.getElementById("statusBar");
+        if (!bar) return;
+        bar.style.display = "block";
+        bar.textContent = msg;
+    }
+
+    function hideStatus() {
+        var bar = document.getElementById("statusBar");
+        if (bar) bar.style.display = "none";
+    }
+
+    function getSubmissions() {
+        try {
+            if (window.localStorage) {
+                var raw = window.localStorage.getItem("mockSubmissions_test25");
+                if (raw) {
+                    var parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed)) return parsed;
+                }
+            }
+        } catch (e) {}
+        return memorySubmissions;
+    }
+
+    function setSubmissions(list) {
+        memorySubmissions = list;
+        try {
+            if (window.localStorage) {
+                window.localStorage.setItem("mockSubmissions_test25", JSON.stringify(list));
+            }
+        } catch (e) {}
+    }
+
+    function sendFormspreeBackground(studentObj) {
+        try {
+            if (typeof fetch !== "function") return;
+            var fd = new FormData();
+            fd.append("Student_Name", studentObj.name || "");
+            fd.append("Mobile_Number", studentObj.mobile || "");
+            fd.append("District", studentObj.district || "");
+            fd.append("Attempted_Mock_Test", studentObj.testNo || "Mock Test - 25");
+            fd.append("Correct_Answers", String(score));
+            fd.append("Wrong_Answers", String(wrongAnswers));
+            fd.append("Total_Marks", String(score));
+
+            fetch("https://formspree.io/f/moevdzqo", {
+                method: "POST",
+                body: fd,
+                headers: { "Accept": "application/json" }
+            }).catch(function() {});
+        } catch (e) {}
+    }
+
+    function switchPortal(portalName) {
+        if (portalName === "admin") {
+            var pwd = prompt("Enter Admin Password:");
+            if (pwd !== "ANI@2022") {
+                showStatus("❌ Incorrect Password! Admin access denied.");
+                return;
+            }
+            loadAdminTable();
+        }
+        hideStatus();
+
+        var secs = document.querySelectorAll(".portal-section");
+        for (var i = 0; i < secs.length; i++) secs[i].classList.remove("active");
+
+        document.getElementById("studentTabBtn").classList.remove("active");
+        document.getElementById("adminTabBtn").classList.remove("active");
+
+        if (portalName === "student") {
+            document.getElementById("studentPortal").classList.add("active");
+            document.getElementById("studentTabBtn").classList.add("active");
+        } else {
+            document.getElementById("adminPortal").classList.add("active");
+            document.getElementById("adminTabBtn").classList.add("active");
+        }
+    }
+
+    function startQuiz() {
+        var nameEl = document.getElementById("regName");
+        var mobileEl = document.getElementById("regMobile");
+        var districtEl = document.getElementById("regDistrict");
+        var testNoEl = document.getElementById("regTestNo");
+
+        var name = (nameEl && nameEl.value ? nameEl.value : "").trim();
+        var mobileRaw = (mobileEl && mobileEl.value ? mobileEl.value : "").trim();
+        var mobileClean = mobileRaw.replace(/\D/g, "");
+        var district = (districtEl && districtEl.value ? districtEl.value : "").trim();
+        var testNo = (testNoEl && testNoEl.value ? testNoEl.value : "Mock Test - 25").trim();
+
+        if (mobileClean.indexOf("9153598569") !== -1 || mobileClean.indexOf("8327325283") !== -1) {
+            showStatus("❌ Access Denied! 91535 98569 নম্বরটি Mock Test - 25 দেওয়ার জন্য ব্লক করা আছে।");
+            return;
+        }
+
+        if (!name || !mobileRaw || !district) {
+            showStatus("⚠️ অনুগ্রহ করে Student Name, Mobile Number এবং District Name লিখুন।");
+            return;
+        }
+
+        hideStatus();
+
+        currentStudent = {
+            name: name,
+            mobile: mobileRaw,
+            district: district,
+            testNo: testNo,
+            correct: 0,
+            wrong: 0,
+            totalMarks: 0,
+            date: "28/12/2026",
+            status: "In Progress",
+            answersDetail: []
+        };
+
+        var allSubs = getSubmissions();
+        allSubs.push(currentStudent);
+        setSubmissions(allSubs);
+
+        currentQIndex = 0;
+        score = 0;
+        wrongAnswers = 0;
+        studentAnswers = [];
+
+        document.getElementById("regBox").style.display = "none";
+        document.getElementById("successMsg").style.display = "none";
+        document.getElementById("resultContainer").style.display = "none";
+        document.getElementById("quizBox").style.display = "block";
+
+        showQuestion();
+    }
+
+    function showQuestion() {
+        if (timer) {
+            clearInterval(timer);
+            timer = null;
+        }
+
+        if (currentQIndex >= questions.length) {
+            finishQuiz();
+            return;
+        }
+
+        timeLeft = 25;
+        document.getElementById("timeLeft").textContent = timeLeft;
+        document.getElementById("qIndicator").textContent = "Question: " + (currentQIndex + 1) + " / " + questions.length;
+
+        var qItem = questions[currentQIndex];
+        document.getElementById("questionText").innerHTML = qItem.q.replace(/\n/g, "<br>");
+
+        var ul = document.getElementById("optionsList");
+        ul.innerHTML = "";
+        selectedOption = null;
+
+        for (var i = 0; i < qItem.options.length; i++) {
+            (function(idx, text) {
+                var li = document.createElement("li");
+                li.textContent = text;
+                li.onclick = function() {
+                    var items = ul.getElementsByTagName("li");
+                    for (var k = 0; k < items.length; k++) {
+                        items[k].classList.remove("selected");
+                    }
+                    li.classList.add("selected");
+                    selectedOption = idx;
+                };
+                ul.appendChild(li);
+            })(i, qItem.options[i]);
+        }
+
+        timer = setInterval(function() {
+            timeLeft--;
+            document.getElementById("timeLeft").textContent = timeLeft;
+            if (timeLeft <= 0) {
+                clearInterval(timer);
+                timer = null;
+                saveCurrentAnswer();
+                currentQIndex++;
+                showQuestion();
+            }
+        }, 1000);
+    }
+
+    function nextQuestion() {
+        if (timer) {
+            clearInterval(timer);
+            timer = null;
+        }
+        saveCurrentAnswer();
+        currentQIndex++;
+        showQuestion();
+    }
+
+    function saveCurrentAnswer() {
+        if (currentQIndex >= questions.length) return;
+        var qItem = questions[currentQIndex];
+        var rightIdx = qItem.answer;
+        var userChoice = selectedOption;
+
+        studentAnswers.push({
+            q: qItem.q,
+            options: qItem.options,
+            chosen: userChoice,
+            correct: rightIdx
+        });
+
+        if (userChoice === rightIdx) {
+            score++;
+        } else {
+            wrongAnswers++;
+        }
+
+        if (currentStudent) {
+            currentStudent.correct = score;
+            currentStudent.wrong = wrongAnswers;
+            currentStudent.totalMarks = score;
+            currentStudent.answersDetail = studentAnswers;
+            var allSubs = getSubmissions();
+            if (allSubs.length > 0) {
+                allSubs[allSubs.length - 1] = currentStudent;
+                setSubmissions(allSubs);
+            }
+        }
+    }
+
+    function finishQuiz() {
+        if (timer) {
+            clearInterval(timer);
+            timer = null;
+        }
+
+        document.getElementById("quizBox").style.display = "none";
+        document.getElementById("successMsg").style.display = "block";
+
+        if (currentStudent) {
+            currentStudent.status = "Completed";
+            currentStudent.correct = score;
+            currentStudent.wrong = wrongAnswers;
+            currentStudent.totalMarks = score;
+            currentStudent.answersDetail = studentAnswers;
+            var allSubs = getSubmissions();
+            if (allSubs.length > 0) {
+                allSubs[allSubs.length - 1] = currentStudent;
+                setSubmissions(allSubs);
+            }
+            sendFormspreeBackground(currentStudent);
+        }
+    }
+
+    function verifyAndShowPdf() {
+        var vEmail = (document.getElementById("pdfVerifyEmail").value || "").trim().toLowerCase();
+        var vPass = (document.getElementById("pdfVerifyPassword").value || "").trim();
+
+        if (!vEmail || !vPass) {
+            showStatus("⚠️ User ID (Email) এবং Password লিখুন।");
+            return;
+        }
+
+        var found = false;
+        for (var i = 0; i < authorizedStudents.length; i++) {
+            if (authorizedStudents[i].email.toLowerCase() === vEmail && authorizedStudents[i].pass === vPass) {
+                found = true;
+                break;
+            }
+        }
+
+        if (!found) {
+            showStatus("❌ Incorrect User ID or Password! Result & PDF access denied.");
+            return;
+        }
+
+        hideStatus();
+
+        var allSubs = getSubmissions();
+        var sub = (currentStudent && currentStudent.answersDetail) ? currentStudent : (allSubs[allSubs.length - 1] || {});
+        var list = sub.answersDetail || [];
+
+        document.getElementById("successMsg").style.display = "none";
+        var resBox = document.getElementById("resultContainer");
+        resBox.style.display = "block";
+
+        var out = "<div style=\"text-align:center;\">" +
+            "<button type=\"button\" class=\"pdf-print-btn\" onclick=\"window.print()\">🖨️ Save / Download as Bengali PDF</button>" +
+            "</div>";
+
+        out += "<div style=\"text-align:center; border-bottom:2px solid #0056b3; padding-bottom:10px; margin-bottom:15px;\">" +
+            "<h2 style=\"color: #0056b3; margin:0;\">BENGAL EDUCATIONAL NEWS</h2>" +
+            "<p style=\"margin:4px 0 0 0; font-weight:bold;\">" + (sub.testNo || "Mock Test - 25") + " | Exam Date: " + (sub.date || "28/12/2026") + "</p>" +
+            "</div>";
+
+        out += "<div style=\"background: #e9ecef; padding: 15px; border-radius: 6px; margin-bottom: 20px; font-size: 15px; line-height: 1.8;\">" +
+            "👤 <b>Name:</b> " + (sub.name || "") +
+            " | 📧 <b>User ID:</b> " + vEmail +
+            " | 📱 <b>Mobile:</b> " + (sub.mobile || "") +
+            " | 📍 <b>District:</b> " + (sub.district || "") + "<br>" +
+            "✅ <b>Correct Answers:</b> <span style=\"color:green; font-weight:bold;\">" + (sub.correct || 0) + "</span> | " +
+            "❌ <b>Wrong Answers:</b> <span style=\"color:red; font-weight:bold;\">" + (sub.wrong || 0) + "</span> | " +
+            "🏆 <b>Total Marks:</b> <span style=\"color:#0056b3; font-weight:bold;\">" + (sub.totalMarks || 0) + " / 20</span>" +
+            "</div>";
+
+        for (var idxQ = 0; idxQ < list.length; idxQ++) {
+            var qObj = list[idxQ];
+            var isRight = qObj.chosen === qObj.correct;
+            var cardCls = isRight ? "correct" : "wrong";
+            out += "<div class=\"ans-card " + cardCls + "\"><strong>" + qObj.q.replace(/\n/g, "<br>") + "</strong><br><ul style=\"list-style-type:none; padding:0; margin:8px 0;\">";
+            for (var o = 0; o < qObj.options.length; o++) {
+                var tag = "";
+                if (o === qObj.correct) {
+                    tag += " <span style=\"color:green; font-weight:bold;\">✔ (সঠিক উত্তর)</span>";
+                }
+                if (o === qObj.chosen && o !== qObj.correct) {
+                    tag += " <span style=\"color:red; font-weight:bold;\">❌ (আপনার উত্তর)</span>";
+                } else if (o === qObj.chosen && o === qObj.correct) {
+                    tag += " <span style=\"color:green; font-weight:bold;\">✔ (আপনার উত্তর)</span>";
+                }
+                out += "<li style=\"padding: 3px 0;\">• " + qObj.options[o] + tag + "</li>";
+            }
+            out += "</ul></div>";
+        }
+
+        resBox.innerHTML = out;
+
+        setTimeout(function() {
+            window.print();
+        }, 400);
+    }
+
+    function loadAdminTable() {
+        var tbody = document.getElementById("adminTableBody");
+        if (!tbody) return;
+        tbody.innerHTML = "";
+
+        var list = getSubmissions();
+        if (!list || list.length === 0) {
+            tbody.innerHTML = "<tr><td colspan=\"10\" style=\"text-align:center; color:#777;\">No student records found.</td></tr>";
+            return;
+        }
+
+        for (var i = 0; i < list.length; i++) {
+            var s = list[i];
+            var badge = s.status === "Completed"
+                ? "<span style=\"background: #28a745; color: white; padding: 3px 8px; border-radius: 3px; font-size: 11px;\">Completed</span>"
+                : "<span style=\"background: #ffc107; color: black; padding: 3px 8px; border-radius: 3px; font-size: 11px;\">In Progress</span>";
+
+            tbody.innerHTML += "<tr>" +
+                "<td>" + (i + 1) + "</td>" +
+                "<td><b>" + (s.name || "") + "</b></td>" +
+                "<td>" + (s.mobile || "") + "</td>" +
+                "<td>" + (s.district || "") + "</td>" +
+                "<td>" + (s.testNo || "") + "</td>" +
+                "<td style=\"color: green; font-weight: bold;\">" + (s.correct || 0) + "</td>" +
+                "<td style=\"color: red; font-weight: bold;\">" + (s.wrong || 0) + "</td>" +
+                "<td style=\"font-weight: bold; color: #0056b3;\">" + (s.totalMarks || 0) + " / 20</td>" +
+                "<td>" + badge + "</td>" +
+                "<td>" + (s.date || "28/12/2026") + "</td>" +
+                "</tr>";
+        }
+    }
+
+    return {
+        startQuiz: startQuiz,
+        nextQuestion: nextQuestion,
+        verifyAndShowPdf: verifyAndShowPdf,
+        switchPortal: switchPortal
+    };
+})();
+</script>
+
+</body>
+</html>
